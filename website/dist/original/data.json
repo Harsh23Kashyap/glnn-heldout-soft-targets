@@ -1,0 +1,290 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Over 9 splits of Cora, withholding soft targets from half of the test nodes widened the student's gap to the teacher on that half to 7.33 points, against 0.50 points on the half that kept them.",
+   "display_values": [
+    "9",
+    "7.33",
+    "0.50"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The difference of the two gaps, d, averaged 6.83 points (SD 2.02, 95% interval 5.29 to 8.38), and d was positive on 9 of 9 splits.",
+   "display_values": [
+    "6.83",
+    "2.02",
+    "95",
+    "5.29",
+    "8.38",
+    "9"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The preregistered outcome rule (mean d above 2 with the lower bound above 0) gives the result supported, with an interval half width of 1.55 points inside the 2.5 point floor.",
+   "display_values": [
+    "2",
+    "0",
+    "1.55",
+    "2.5"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "The teacher scored 80.83% on the targeted half and 81.19% on the held-out half, so the halves are of similar difficulty.",
+   "display_values": [
+    "80.83",
+    "81.19"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Full GLNN scored 80.78%, the SAGE teacher 81.01% and the MLP 58.68% over the same 9 splits, against 80.54%, 80.52% and 59.22% reported over 10 seeds.",
+   "display_values": [
+    "80.78",
+    "81.01",
+    "58.68",
+    "9",
+    "80.54",
+    "80.52",
+    "59.22",
+    "10"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Without its own soft target a test node still reaches 73.86%, 15.18 points above the MLP.",
+   "display_values": [
+    "73.86",
+    "15.18"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "On teacher-wrong test nodes the student copied the teacher's wrong label on 75.13% of targeted nodes and 45.65% of held-out nodes.",
+   "display_values": [
+    "75.13",
+    "45.65"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "A separately written validator passed 14 of 14 checks, rejected 8 of 8 planted corruptions and recomputed the same mean d.",
+   "display_values": [
+    "14",
+    "8"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "A clean rerun matched 147 of 147 compared fields bit for bit.",
+   "display_values": [
+    "147"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "The 10 seed baseline row of Table 1, other datasets and the inductive setting are unrun.",
+   "display_values": [
+    "10",
+    "1"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "seed": 0,
+   "n_targeted": 1067,
+   "n_held": 1068,
+   "teacher_targeted": 82.38,
+   "teacher_held": 82.96,
+   "student_targeted": 82.19,
+   "student_held": 78.09,
+   "agree_targeted": 91.75,
+   "agree_held": 79.78,
+   "copy_teacher_error_targeted": 72.34,
+   "copy_teacher_error_held": 46.7,
+   "full_glnn_test": 82.9,
+   "mlp_test": 57.61,
+   "teacher_test": 82.67,
+   "gap_targeted": 0.19,
+   "gap_held": 4.87,
+   "d": 4.68
+  },
+  {
+   "seed": 1,
+   "n_targeted": 1067,
+   "n_held": 1068,
+   "teacher_targeted": 80.88,
+   "teacher_held": 80.24,
+   "student_targeted": 80.69,
+   "student_held": 75.19,
+   "agree_targeted": 90.72,
+   "agree_held": 76.59,
+   "copy_teacher_error_targeted": 70.59,
+   "copy_teacher_error_held": 45.02,
+   "full_glnn_test": 80.94,
+   "mlp_test": 59.53,
+   "teacher_test": 80.56,
+   "gap_targeted": 0.19,
+   "gap_held": 5.06,
+   "d": 4.87
+  },
+  {
+   "seed": 2,
+   "n_targeted": 1067,
+   "n_held": 1068,
+   "teacher_targeted": 81.72,
+   "teacher_held": 84.83,
+   "student_targeted": 82.29,
+   "student_held": 76.87,
+   "agree_targeted": 92.03,
+   "agree_held": 77.34,
+   "copy_teacher_error_targeted": 72.82,
+   "copy_teacher_error_held": 41.36,
+   "full_glnn_test": 83.14,
+   "mlp_test": 61.36,
+   "teacher_test": 83.28,
+   "gap_targeted": -0.56,
+   "gap_held": 7.96,
+   "d": 8.52
+  },
+  {
+   "seed": 3,
+   "n_targeted": 1067,
+   "n_held": 1068,
+   "teacher_targeted": 80.41,
+   "teacher_held": 79.4,
+   "student_targeted": 80.6,
+   "student_held": 72.75,
+   "agree_targeted": 90.53,
+   "agree_held": 74.16,
+   "copy_teacher_error_targeted": 69.86,
+   "copy_teacher_error_held": 42.73,
+   "full_glnn_test": 78.22,
+   "mlp_test": 59.44,
+   "teacher_test": 79.91,
+   "gap_targeted": -0.19,
+   "gap_held": 6.65,
+   "d": 6.84
+  },
+  {
+   "seed": 4,
+   "n_targeted": 1067,
+   "n_held": 1068,
+   "teacher_targeted": 81.07,
+   "teacher_held": 81.46,
+   "student_targeted": 78.91,
+   "student_held": 73.6,
+   "agree_targeted": 91.85,
+   "agree_held": 77.06,
+   "copy_teacher_error_targeted": 80.2,
+   "copy_teacher_error_held": 49.49,
+   "full_glnn_test": 79.77,
+   "mlp_test": 58.45,
+   "teacher_test": 81.26,
+   "gap_targeted": 2.16,
+   "gap_held": 7.87,
+   "d": 5.71
+  },
+  {
+   "seed": 5,
+   "n_targeted": 1067,
+   "n_held": 1068,
+   "teacher_targeted": 79.38,
+   "teacher_held": 78.65,
+   "student_targeted": 79.19,
+   "student_held": 73.22,
+   "agree_targeted": 91.57,
+   "agree_held": 75.56,
+   "copy_teacher_error_targeted": 76.82,
+   "copy_teacher_error_held": 43.42,
+   "full_glnn_test": 80.8,
+   "mlp_test": 55.41,
+   "teacher_test": 79.02,
+   "gap_targeted": 0.19,
+   "gap_held": 5.43,
+   "d": 5.24
+  },
+  {
+   "seed": 6,
+   "n_targeted": 1067,
+   "n_held": 1068,
+   "teacher_targeted": 79.57,
+   "teacher_held": 80.71,
+   "student_targeted": 80.22,
+   "student_held": 72.94,
+   "agree_targeted": 93.06,
+   "agree_held": 76.97,
+   "copy_teacher_error_targeted": 77.52,
+   "copy_teacher_error_held": 51.46,
+   "full_glnn_test": 80.14,
+   "mlp_test": 57.99,
+   "teacher_test": 80.14,
+   "gap_targeted": -0.66,
+   "gap_held": 7.77,
+   "d": 8.43
+  },
+  {
+   "seed": 7,
+   "n_targeted": 1067,
+   "n_held": 1068,
+   "teacher_targeted": 79.94,
+   "teacher_held": 78.46,
+   "student_targeted": 77.6,
+   "student_held": 69.57,
+   "agree_targeted": 91.1,
+   "agree_held": 72.47,
+   "copy_teacher_error_targeted": 78.5,
+   "copy_teacher_error_held": 45.65,
+   "full_glnn_test": 78.08,
+   "mlp_test": 58.17,
+   "teacher_test": 79.2,
+   "gap_targeted": 2.34,
+   "gap_held": 8.9,
+   "d": 6.55
+  },
+  {
+   "seed": 8,
+   "n_targeted": 1067,
+   "n_held": 1068,
+   "teacher_targeted": 82.1,
+   "teacher_held": 83.99,
+   "student_targeted": 81.26,
+   "student_held": 72.47,
+   "agree_targeted": 92.5,
+   "agree_held": 75.75,
+   "copy_teacher_error_targeted": 77.49,
+   "copy_teacher_error_held": 45.03,
+   "full_glnn_test": 83.0,
+   "mlp_test": 60.14,
+   "teacher_test": 83.04,
+   "gap_targeted": 0.84,
+   "gap_held": 11.52,
+   "d": 10.67
+  }
+ ],
+ "rows_source": "results/extension-sealed/summary.json#/rows",
+ "rows_claims": [
+  "C1",
+  "C2",
+  "C4",
+  "C7"
+ ],
+ "primary": {
+  "n_splits": 9,
+  "mean_d": 6.83,
+  "sd_d": 2.02,
+  "ci95": [
+   5.29,
+   8.38
+  ],
+  "half_width": 1.55,
+  "outcome": "supported"
+ },
+ "data_sha256": "462b0bbaa69b6e6439938c0b41b1fd7f8670c139820d771dfb08cea5e45527e3"
+}

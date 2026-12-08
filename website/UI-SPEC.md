@@ -65,3 +65,9 @@ Plain declarative sentences with denominators. Every number comes from `claims.j
 2. The GLNN paper's Table 1 layout: decided that the paper's three numbers sit beside ours in the same order (GLNN, SAGE, MLP).
 3. Cleveland style dot plots: chose a dot plot over bars so the two gaps per split read as positions on one axis.
 4. Printed answer keys and exam slips: gave the slip shape, the pin and the torn edge.
+
+## Presentation revision, 9 December 2026
+
+The opening now uses a concise question and an accuracy-gap ruler (0 to8points) showing cohort means0.50 and7.33, with the difference6.83 and its95%interval5.29–8.38. These are existing claimsC1,C2,C4. The interactive split workspace comes next, with the original study under a native Full study disclosure. Navigation opens the disclosure. The full original presentation is retained at original/.
+
+The warm paper/ink palette and existing slip figures remain. One finite0.8-second bar entrance rests under reduced motion. User-started split playback still pauses on hidden tabs. No new scientific results were generated.

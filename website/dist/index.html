@@ -1,135 +1,382 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <meta name="color-scheme" content="light dark">
-  <title>Held-out soft targets in GLNN on Cora</title>
-  <meta name="description" content="An independent check of how closely a GLNN student tracks its graph teacher on Cora test nodes that get no soft target during distillation.">
-  <script type="module" crossorigin src="/glnn-heldout-soft-targets/assets/main-r-FxX2tZ.js"></script>
-  <link rel="stylesheet" crossorigin href="/glnn-heldout-soft-targets/assets/main-Hdja95YG.css">
-</head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead">
-    <p class="kicker">Independent study of GLNN (Zhang, Liu, Sun and Shah, ICLR 2022)</p>
-  </header>
-  <main id="main">
-    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
-    <div id="error" class="error" hidden>
-      <p>The saved results could not be loaded. The page reads one data file next to it; check the connection and try again.</p>
-      <button id="retry" type="button">Retry</button>
-    </div>
-    <div id="app">
-      <section class="first" aria-labelledby="q">
-        <div class="first-text">
-          <h1 id="q">Does a GLNN student still match its teacher on Cora nodes it got no soft target for?</h1>
-          <p class="lede">GLNN trains a plain MLP to copy a graph neural network's soft predictions, and the paper shows the MLP then nearly matches the graph model on Cora. We kept the teacher fixed and withheld the soft targets of a random half of the test nodes.</p>
-          <p class="finding" data-claim="C1">Over 9 splits of Cora, withholding soft targets from half of the test nodes widened the student's gap to the teacher on that half to 7.33 points, against 0.50 points on the half that kept them.</p>
-          <p class="control" data-claim="C4">The teacher scored 80.83% on the targeted half and 81.19% on the held-out half, so the halves are of similar difficulty.</p>
-          <p><a class="action" href="#bench">Open the split bench</a></p>
-        </div>
-        <figure class="first-figure" aria-labelledby="ex-cap">
-          <div id="example-slips"><svg class="slip" viewBox="0 0 320 132" aria-hidden="true"></svg><svg class="slip" viewBox="0 0 320 132" aria-hidden="true"></svg></div>
-          <figcaption id="ex-cap">Saved example, split seed 0: the student's gap to the teacher on each half of the test set, in accuracy points.</figcaption>
-        </figure>
-      </section>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Held-out soft targets in GLNN on Cora</title>
+    <meta
+      name="description"
+      content="An independent check of how closely a GLNN student tracks its graph teacher on Cora test nodes that get no soft target during distillation."
+    />
+    <script type="module" crossorigin src="/glnn-heldout-soft-targets/assets/main-DcfbL3PU.js"></script>
+    <link rel="stylesheet" crossorigin href="/glnn-heldout-soft-targets/assets/main-C9YxI3LF.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <a class="site-name" href="#main">GLNN / Target study</a>
+      <p class="kicker">
+        Independent study of GLNN (Zhang, Liu, Sun and Shah, ICLR 2022)
+      </p>
+      <nav aria-label="Page">
+        <a href="#bench">Explore splits</a><a href="#study">Study</a
+        ><a href="https://github.com/Harsh23Kashyap/glnn-heldout-soft-targets"
+          >GitHub <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
+    <main id="main">
+      <p id="status" role="status" aria-live="polite" aria-busy="true">
+        Loading saved results
+      </p>
+      <div id="error" class="error" hidden>
+        <p>
+          The saved results could not be loaded. The page reads one data file
+          next to it; check the connection and try again.
+        </p>
+        <button id="retry" type="button">Retry</button>
+      </div>
+      <div id="app">
+        <section class="opening" aria-labelledby="q">
+          <div class="opening-copy">
+            <p class="eyebrow">GLNN / Cora / held-out targets</p>
+            <h1 id="q">
+              What changes when half the teacher targets disappear?
+            </h1>
+            <p class="intro">
+              A graph model teaches an MLP through its predictions. We withheld
+              those predictions from half the test nodes, then compared both
+              halves.
+            </p>
+            <p class="opening-result">
+              The gap to the teacher was larger on the held-out half in every
+              split.
+            </p>
+            <div class="opening-actions">
+              <a class="action" href="#bench"
+                >Explore the nine splits <span aria-hidden="true">↗</span></a
+              ><a href="#study">Read the study</a>
+            </div>
+            <p class="scope-line">
+              One Cora graph. Nine splits. A fixed teacher.
+            </p>
+          </div>
+          <figure class="overview-chart" aria-labelledby="overview-caption">
+            <p class="plot-title">Student’s gap to the teacher</p>
+            <div class="gap-row">
+              <div class="gap-label">
+                <span>Soft targets kept</span
+                ><strong>0.50 <small>pts</small></strong>
+              </div>
+              <div class="bar-track"><span class="gap-bar kept"></span></div>
+            </div>
+            <div class="gap-row">
+              <div class="gap-label">
+                <span>Soft targets withheld</span
+                ><strong>7.33 <small>pts</small></strong>
+              </div>
+              <div class="bar-track">
+                <span class="gap-bar withheld"></span>
+              </div>
+            </div>
+            <div class="plot-axis" aria-hidden="true">
+              <span>0</span><span>4</span><span>8 points</span>
+            </div>
+            <figcaption id="overview-caption">
+              Mean accuracy gaps across nine splits. The two halves have similar
+              teacher accuracy: 80.83% and 81.19%. Claims C1 and C4.
+            </figcaption>
+            <div class="result-rule">
+              <span>Difference between gaps</span><strong>6.83 pts</strong
+              ><span>95% interval 5.29–8.38 · claim C2</span>
+            </div>
+          </figure>
+        </section>
 
-      <section class="halves" aria-label="The paper and our study">
-        <div class="half">
-          <h2>The paper: GLNN on Cora, transductive setting</h2>
-          <p>The paper asks whether an MLP with no graph input at inference can match a graph neural network if it is trained on the graph model's soft predictions. Method in plain terms: train a GraphSAGE teacher on the citation graph, record its class probabilities for every node, then train an MLP on node features alone to fit both the true labels and those probabilities. At test time the MLP never sees an edge.</p>
-          <p>In Table 1, on Cora with the transductive split, the paper reports GLNN level with its SAGE teacher and far above an MLP trained on labels only.</p>
-        </div>
-        <div class="half">
-          <h2>Our reproduction: Cora, transductive, 9 splits, plain PyTorch</h2>
-          <p>We rewrote the SAGE teacher, the MLP and the distillation loop in plain PyTorch on CPU and ran them on the same Cora graph.</p>
-          <p data-claim="C5">Full GLNN scored 80.78%, the SAGE teacher 81.01% and the MLP 58.68% over the same 9 splits, against 80.54%, 80.52% and 59.22% reported over 10 seeds.</p>
-          <p class="note">Per-split numbers are not comparable with the paper's because the framework and the teacher's neighbour sampling differ; the means and the ordering are.</p>
-        </div>
-      </section>
-
-      <section class="extension" aria-labelledby="ext-h">
-        <h2 id="ext-h">Our extension: Cora, half of the test nodes without soft targets, 9 splits</h2>
-        <p>On each split the teacher stays fixed. A second student is trained with the teacher's soft targets on one half of the test nodes (targeted) and none on the other half (held out). The endpoint d is the held-out gap minus the targeted gap.</p>
-        <p data-claim="C2">The difference of the two gaps, d, averaged 6.83 points (SD 2.02, 95% interval 5.29 to 8.38), and d was positive on 9 of 9 splits.</p>
-        <p data-claim="C3">The preregistered outcome rule (mean d above 2 with the lower bound above 0) gives the result supported, with an interval half width of 1.55 points inside the 2.5 point floor.</p>
-        <figure class="chart-figure">
-          <figcaption id="chart-cap">Student's gap to the teacher per split, in accuracy points. Grey: targeted half. Walnut: held-out half.</figcaption>
-          <div class="scroll-region" role="region" aria-labelledby="chart-cap" tabindex="0" id="chart"><svg class="chart" viewBox="0 0 640 352" width="640" aria-hidden="true"></svg></div>
-        </figure>
-        <p data-claim="C6">Without its own soft target a test node still reaches 73.86%, 15.18 points above the MLP.</p>
-        <p data-claim="C7">On teacher-wrong test nodes the student copied the teacher's wrong label on 75.13% of targeted nodes and 45.65% of held-out nodes.</p>
-      </section>
-
-      <section id="bench" class="bench" aria-labelledby="bench-h">
-        <h2 id="bench-h">Split bench: inspect, compare and export one Cora split</h2>
-        <p>Pick a split to read both halves. Pick a second split to compare. The export carries the data hash and claim ids, and the bundled checker in tools/ verifies it against the sealed results.</p>
-        <div class="bench-grid">
-          <div class="bench-list">
-            <h3 id="list-h">Splits</h3>
-            <div id="split-list" class="split-list" role="group" aria-labelledby="list-h"></div>
-            <div class="play-row">
-              <button id="play" type="button">Step through splits</button>
-              <button id="pause" type="button">Pause</button>
-              <span id="playstate" aria-live="polite">paused</span>
+        <section id="bench" class="bench" aria-labelledby="bench-h">
+          <p class="eyebrow">Saved results, interactive</p>
+          <h2 id="bench-h">Follow the gap through each split</h2>
+          <p>
+            Pick a split to read both halves. Pick a second split to compare.
+            The export carries the data hash and claim ids, and the bundled
+            checker in tools/ verifies it against the sealed results.
+          </p>
+          <div class="bench-grid">
+            <div class="bench-list">
+              <h3 id="list-h">Splits</h3>
+              <div
+                id="split-list"
+                class="split-list"
+                role="group"
+                aria-labelledby="list-h"
+              ></div>
+              <div class="play-row">
+                <button id="play" type="button">Step through splits</button>
+                <button id="pause" type="button">Pause</button>
+                <span id="playstate" aria-live="polite">paused</span>
+              </div>
+            </div>
+            <div class="bench-evidence">
+              <h3 id="ev-h">Evidence slip</h3>
+              <div id="evidence" aria-live="polite"></div>
+            </div>
+            <div class="bench-compare">
+              <h3><label for="compare">Compare with split</label></h3>
+              <select id="compare"></select>
+              <div id="compare-out" aria-live="polite"></div>
+              <button id="export" class="primary" type="button">
+                Export this split as JSON
+              </button>
             </div>
           </div>
-          <div class="bench-evidence">
-            <h3 id="ev-h">Evidence slip</h3>
-            <div id="evidence" aria-live="polite"></div>
-          </div>
-          <div class="bench-compare">
-            <h3><label for="compare">Compare with split</label></h3>
-            <select id="compare"></select>
-            <div id="compare-out" aria-live="polite"></div>
-            <button id="export" class="primary" type="button">Export this split as JSON</button>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <section class="more" aria-label="Details">
-        <details>
-          <summary>Methods</summary>
-          <p>Cora is cleaned to its largest connected component, then split into training, validation and test nodes per seed. The teacher is GraphSAGE with full neighbourhoods. The partial student uses lambda = 0, so it learns only from soft targets, and those exist on the training, validation and targeted test nodes. The held-out half is a random half of the test set, drawn per seed. The protocol, code and lock file were sealed before the run.</p>
+        <details id="study" class="study-disclosure">
+          <summary>
+            Full study
+            <span>Paper, reproduction and held-out-target experiment</span>
+          </summary>
+          <div class="study-content">
+            <section
+              class="first original-overview"
+              aria-labelledby="original-q"
+            >
+              <div class="first-text">
+                <h2 id="original-q">
+                  Does a GLNN student still match its teacher on Cora nodes it
+                  got no soft target for?
+                </h2>
+                <p class="lede">
+                  GLNN trains a plain MLP to copy a graph neural network's soft
+                  predictions, and the paper shows the MLP then nearly matches
+                  the graph model on Cora. We kept the teacher fixed and
+                  withheld the soft targets of a random half of the test nodes.
+                </p>
+                <p class="finding" data-claim="C1">
+                  Over 9 splits of Cora, withholding soft targets from half of
+                  the test nodes widened the student's gap to the teacher on
+                  that half to 7.33 points, against 0.50 points on the half that
+                  kept them.
+                </p>
+                <p class="control" data-claim="C4">
+                  The teacher scored 80.83% on the targeted half and 81.19% on
+                  the held-out half, so the halves are of similar difficulty.
+                </p>
+                <p><a class="action" href="#bench">Open the split bench</a></p>
+              </div>
+              <figure class="first-figure" aria-labelledby="ex-cap">
+                <div id="example-slips">
+                  <svg
+                    class="slip"
+                    viewBox="0 0 320 132"
+                    aria-hidden="true"
+                  ></svg
+                  ><svg
+                    class="slip"
+                    viewBox="0 0 320 132"
+                    aria-hidden="true"
+                  ></svg>
+                </div>
+                <figcaption id="ex-cap">
+                  Saved example, split seed 0: the student's gap to the teacher
+                  on each half of the test set, in accuracy points.
+                </figcaption>
+              </figure>
+            </section>
+
+            <section class="halves" aria-label="The paper and our study">
+              <div class="half">
+                <h2>The paper: GLNN on Cora, transductive setting</h2>
+                <p>
+                  The paper asks whether an MLP with no graph input at inference
+                  can match a graph neural network if it is trained on the graph
+                  model's soft predictions. Method in plain terms: train a
+                  GraphSAGE teacher on the citation graph, record its class
+                  probabilities for every node, then train an MLP on node
+                  features alone to fit both the true labels and those
+                  probabilities. At test time the MLP never sees an edge.
+                </p>
+                <p>
+                  In Table 1, on Cora with the transductive split, the paper
+                  reports GLNN level with its SAGE teacher and far above an MLP
+                  trained on labels only.
+                </p>
+              </div>
+              <div class="half">
+                <h2>
+                  Our reproduction: Cora, transductive, 9 splits, plain PyTorch
+                </h2>
+                <p>
+                  We rewrote the SAGE teacher, the MLP and the distillation loop
+                  in plain PyTorch on CPU and ran them on the same Cora graph.
+                </p>
+                <p data-claim="C5">
+                  Full GLNN scored 80.78%, the SAGE teacher 81.01% and the MLP
+                  58.68% over the same 9 splits, against 80.54%, 80.52% and
+                  59.22% reported over 10 seeds.
+                </p>
+                <p class="note">
+                  Per-split numbers are not comparable with the paper's because
+                  the framework and the teacher's neighbour sampling differ; the
+                  means and the ordering are.
+                </p>
+              </div>
+            </section>
+
+            <section class="extension" aria-labelledby="ext-h">
+              <h2 id="ext-h">
+                Our extension: Cora, half of the test nodes without soft
+                targets, 9 splits
+              </h2>
+              <p>
+                On each split the teacher stays fixed. A second student is
+                trained with the teacher's soft targets on one half of the test
+                nodes (targeted) and none on the other half (held out). The
+                endpoint d is the held-out gap minus the targeted gap.
+              </p>
+              <p data-claim="C2">
+                The difference of the two gaps, d, averaged 6.83 points (SD
+                2.02, 95% interval 5.29 to 8.38), and d was positive on 9 of 9
+                splits.
+              </p>
+              <p data-claim="C3">
+                The preregistered outcome rule (mean d above 2 with the lower
+                bound above 0) gives the result supported, with an interval half
+                width of 1.55 points inside the 2.5 point floor.
+              </p>
+              <figure class="chart-figure">
+                <figcaption id="chart-cap">
+                  Student's gap to the teacher per split, in accuracy points.
+                  Grey: targeted half. Walnut: held-out half.
+                </figcaption>
+                <div
+                  class="scroll-region"
+                  role="region"
+                  aria-labelledby="chart-cap"
+                  tabindex="0"
+                  id="chart"
+                >
+                  <svg
+                    class="chart"
+                    viewBox="0 0 640 352"
+                    width="640"
+                    aria-hidden="true"
+                  ></svg>
+                </div>
+              </figure>
+              <p data-claim="C6">
+                Without its own soft target a test node still reaches 73.86%,
+                15.18 points above the MLP.
+              </p>
+              <p data-claim="C7">
+                On teacher-wrong test nodes the student copied the teacher's
+                wrong label on 75.13% of targeted nodes and 45.65% of held-out
+                nodes.
+              </p>
+            </section>
+          </div>
         </details>
-        <details>
-          <summary>Limits</summary>
-          <ul>
-            <li>One dataset, one teacher and one lambda value; other datasets, teachers and lambda values are untested.</li>
-            <li>The teacher uses full neighbourhoods, not the neighbour sampling the upstream code uses in training, and runs on a newer PyTorch without DGL.</li>
-            <li>The held-out half is a random half of the test set. It is not the paper's inductive split, which has a different design.</li>
-            <li>No upstream outputs exist, so equality with the authors' code is not checked.</li>
-          </ul>
-        </details>
-        <details>
-          <summary>Evidence and checks</summary>
-          <p data-claim="C8">A separately written validator passed 14 of 14 checks, rejected 8 of 8 planted corruptions and recomputed the same mean d.</p>
-          <p data-claim="C9">A clean rerun matched 147 of 147 compared fields bit for bit.</p>
-          <p>Every sentence on this page that carries a number is a claim from the study's claims file, shown with its evidence label below.</p>
-          <ul id="claim-list" class="claim-list"></ul>
-        </details>
-        <details>
-          <summary>Not run</summary>
-          <p data-claim="C10">The 10 seed baseline row of Table 1, other datasets and the inductive setting are unrun.</p>
-          <p>A search for prior work on this ablation was also skipped.</p>
-        </details>
-        <details>
-          <summary>Sources and licenses</summary>
-          <ul>
-            <li>Paper: <a href="https://arxiv.org/abs/2110.08727v2">Graph-less Neural Networks: Teaching Old MLPs New Tricks via Distillation</a> (arXiv v2).</li>
-            <li>Reference code: <a href="https://github.com/snap-research/graphless-neural-networks">snap-research/graphless-neural-networks</a>, MIT license. Our code is a separate reimplementation.</li>
-            <li>Cora data: <a href="https://github.com/shchur/gnn-benchmark">shchur/gnn-benchmark</a>, MIT license.</li>
-            <li>Design review list: unslop by Damir Sokolovsky, CC BY 4.0.</li>
-          </ul>
-        </details>
-      </section>
-    </div>
-  </main>
-  <footer>
-    <p>Built by Harsh Kashyap.</p>
-    <p>An independent study of Graph-less Neural Networks: Teaching Old MLPs New Tricks via Distillation; not affiliated with or endorsed by its authors.</p>
-  </footer>
-<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/glnn-heldout-soft-targets">Source and supplied research evidence</a></p></body>
+
+        <section class="more" aria-label="Details">
+          <p class="note"><a href="original/">Original presentation</a></p>
+          <details>
+            <summary>Methods</summary>
+            <p>
+              Cora is cleaned to its largest connected component, then split
+              into training, validation and test nodes per seed. The teacher is
+              GraphSAGE with full neighbourhoods. The partial student uses
+              lambda = 0, so it learns only from soft targets, and those exist
+              on the training, validation and targeted test nodes. The held-out
+              half is a random half of the test set, drawn per seed. The
+              protocol, code and lock file were sealed before the run.
+            </p>
+          </details>
+          <details>
+            <summary>Limits</summary>
+            <ul>
+              <li>
+                One dataset, one teacher and one lambda value; other datasets,
+                teachers and lambda values are untested.
+              </li>
+              <li>
+                The teacher uses full neighbourhoods, not the neighbour sampling
+                the upstream code uses in training, and runs on a newer PyTorch
+                without DGL.
+              </li>
+              <li>
+                The held-out half is a random half of the test set. It is not
+                the paper's inductive split, which has a different design.
+              </li>
+              <li>
+                No upstream outputs exist, so equality with the authors' code is
+                not checked.
+              </li>
+            </ul>
+          </details>
+          <details>
+            <summary>Evidence and checks</summary>
+            <p data-claim="C8">
+              A separately written validator passed 14 of 14 checks, rejected 8
+              of 8 planted corruptions and recomputed the same mean d.
+            </p>
+            <p data-claim="C9">
+              A clean rerun matched 147 of 147 compared fields bit for bit.
+            </p>
+            <p>
+              Every sentence on this page that carries a number is a claim from
+              the study's claims file, shown with its evidence label below.
+            </p>
+            <ul id="claim-list" class="claim-list"></ul>
+          </details>
+          <details>
+            <summary>Not run</summary>
+            <p data-claim="C10">
+              The 10 seed baseline row of Table 1, other datasets and the
+              inductive setting are unrun.
+            </p>
+            <p>A search for prior work on this ablation was also skipped.</p>
+          </details>
+          <details>
+            <summary>Sources and licenses</summary>
+            <ul>
+              <li>
+                Paper:
+                <a href="https://arxiv.org/abs/2110.08727v2"
+                  >Graph-less Neural Networks: Teaching Old MLPs New Tricks via
+                  Distillation</a
+                >
+                (arXiv v2).
+              </li>
+              <li>
+                Reference code:
+                <a
+                  href="https://github.com/snap-research/graphless-neural-networks"
+                  >snap-research/graphless-neural-networks</a
+                >, MIT license. Our code is a separate reimplementation.
+              </li>
+              <li>
+                Cora data:
+                <a href="https://github.com/shchur/gnn-benchmark"
+                  >shchur/gnn-benchmark</a
+                >, MIT license.
+              </li>
+              <li>
+                Design review list: unslop by Damir Sokolovsky, CC BY 4.0.
+              </li>
+            </ul>
+          </details>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <p>Built by Harsh Kashyap.</p>
+      <p>
+        An independent study of Graph-less Neural Networks: Teaching Old MLPs
+        New Tricks via Distillation; not affiliated with or endorsed by its
+        authors.
+      </p>
+    </footer>
+  </body>
 </html>
