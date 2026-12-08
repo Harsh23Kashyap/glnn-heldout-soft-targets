@@ -1,0 +1,9 @@
+{
+ "slug": "glnn-heldout-soft-targets",
+ "institution": "UCLA",
+ "area": "graph learning: distilling graph neural networks into MLPs",
+ "accent": "#5c3f23",
+ "type_pairing": "Palatino headings / Avenir Next text and controls / SF Mono figures and split seeds (system stacks)",
+ "archetype": "answer-slip split: question, the paper's Cora row and our held-out gap beside one saved split's two halves, then the paper half beside our half under setting-named headings, then one per-split gap chart, then a split bench with split list, evidence slip, compare picker and export, then closed disclosures",
+ "signature": "the teacher's answer slip: each test half drawn as a slip pinned to its nodes, the held-out half with its slip torn away, the student-to-teacher gap marked on a ruler along the slip edge"
+}

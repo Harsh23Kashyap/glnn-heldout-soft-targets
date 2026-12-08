@@ -1,0 +1,39 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./scripts/run_extension.py extension-sealed --sealed",
+ "wrapper": "the command ran inside prt.integrity.run_with_receipt (timeout 1800 s) under prt heavy; receipt results/receipts/extension-sealed.json.gz",
+ "started": "2026-12-06T00:46:25+0530",
+ "finished": "2026-12-06T00:47:25+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension-sealed/summary.json",
+  "results/extension-sealed/progress.jsonl",
+  "results/receipts/extension-sealed.json.gz"
+ ],
+ "receipts": 1,
+ "primary": {
+  "endpoint": "mean d over 9 splits, percentage points, two-sided 95% t interval (8 df)",
+  "n_splits": 9,
+  "mean_d": 6.83,
+  "sd_d": 2.02,
+  "ci95": [
+   5.29,
+   8.38
+  ],
+  "half_width": 1.55,
+  "target": "mean d above 2 and lower bound above 0",
+  "outcome": "supported",
+  "precision_floor_met": true,
+  "computed_from": "results/extension-sealed/summary.json rows[].endpoint_d x 100"
+ },
+ "secondary": {
+  "full_glnn_test_mean": 80.78,
+  "teacher_test_mean": 81.01,
+  "mlp_test_mean": 58.68,
+  "copy_teacher_error_targeted_mean": 75.13,
+  "copy_teacher_error_held_mean": 45.65,
+  "agree_targeted_mean": 91.68,
+  "agree_held_mean": 76.19,
+  "baseline_tolerance": "full GLNN mean within 4 points of reported 80.54; not flagged"
+ }
+}

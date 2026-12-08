@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/glnn-held-out-split-2.json"
+exit 0
+export check PASS (split seed 2)
+

@@ -1,0 +1,155 @@
+{
+ "paper": {
+  "title": "Graph-less Neural Networks: Teaching Old MLPs New Tricks via Distillation",
+  "version": "arXiv 2110.08727v2",
+  "url": "https://arxiv.org/abs/2110.08727v2",
+  "pdf_sha256": "1630c955f40c5c25568d66b907d936bbec96160ca21ddfa1074a70934b33c44d"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "2 Related Work",
+  "3 Preliminaries",
+  "4 Motivation",
+  "5.1 The GLNN Framework",
+  "5.2 Experiment Settings",
+  "5.3 How do GLNNs compare to MLPs and GNNs (Table 1, Table 2)",
+  "5.4 Transductive and inductive (Table 3)",
+  "5.5 Other inference acceleration methods (Table 4)",
+  "5.6 Benefit from distillation",
+  "5.7 Model expressiveness",
+  "5.8 When will GLNNs fail",
+  "6 Ablation Studies",
+  "7 Conclusion and Future Work",
+  "A.1 Datasets (Table 5)",
+  "A.2 Model Hyperparameters (Tables 6, 7)",
+  "A.3 Knowledge Distillation",
+  "A.4 Transductive and inductive settings",
+  "A.5 Choosing soft targets",
+  "A.6 Implementation and hardware"
+ ],
+ "pages_total": 21,
+ "pages_read": 12,
+ "pages_skimmed": 9,
+ "pages_read_list": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  13,
+  14,
+  15
+ ],
+ "pages_skimmed_list": [
+  10,
+  11,
+  12,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21
+ ],
+ "figures_total": 9,
+ "figures_inspected": [
+  {
+   "id": "Table 1",
+   "how": "extracted text, all 7 rows and 5 columns legible",
+   "role": "reproduced result"
+  },
+  {
+   "id": "Table 3",
+   "how": "extracted text",
+   "role": "context (production setting)"
+  },
+  {
+   "id": "Table 5",
+   "how": "extracted text",
+   "role": "dataset statistics"
+  },
+  {
+   "id": "Table 6",
+   "how": "extracted text",
+   "role": "hyperparameters for the reproduced run"
+  },
+  {
+   "id": "Figure 2",
+   "how": "caption and extracted labels only",
+   "role": "method diagram"
+  }
+ ],
+ "code": {
+  "repo": "https://github.com/snap-research/graphless-neural-networks",
+  "commit": "80d0f8ea66ad49b27336f9c02691ca16a6dc1dd2",
+  "license": "MIT",
+  "files_read": [
+   {
+    "path": "experiments/sage_cpf.sh",
+    "lines": 18
+   },
+   {
+    "path": "experiments/glnn_cpf.sh",
+    "lines": 18
+   },
+   {
+    "path": "train.conf.yaml",
+    "lines": 40
+   },
+   {
+    "path": "dataloader.py",
+    "lines": 190
+   },
+   {
+    "path": "models.py",
+    "lines": 100
+   },
+   {
+    "path": "train_student.py",
+    "lines": 17
+   },
+   {
+    "path": "LICENSE",
+    "lines": 9
+   },
+   {
+    "path": "README.md",
+    "lines": 80
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "train_and_eval.py",
+   "reason": "training loop not yet read; read at the execution stage"
+  },
+  {
+   "path": "train_teacher.py, train_student.py (beyond argument defaults)",
+   "reason": "read at the execution stage"
+  },
+  {
+   "path": "OGB, BGNN and NonHom loaders",
+   "reason": "not on the Cora code path"
+  },
+  {
+   "path": "paper pages 10 to 12",
+   "reason": "references, skimmed"
+  },
+  {
+   "path": "paper pages 16 to 21",
+   "reason": "appendices B to J, skimmed; nothing claimed from them"
+  }
+ ],
+ "open_questions": [
+  "Table 1 reports 10 seeds with each seed a different CPF split; the exact seed list used in the paper is not stated.",
+  "The paper reports a GLNN hyperparameter search (A.2) but train.conf.yaml gives one Cora MLP setting; which setting produced 80.54 is not stated.",
+  "Whether DGL 2.1.0 reproduces the dgl 0.6.1 SAGEConv gcn aggregator numerically is unverified.",
+  "Table 5 gives 5,069 Cora edges; whether that counts undirected edges after the largest-component step is not stated."
+ ]
+}

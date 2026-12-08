@@ -1,0 +1,171 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension-sealed/summary.json": "d13ebb2b1d2c5fa9627b7891d89a7c435cf083f306a20a29260e1d0d51b58328",
+  "results/extension-sealed/progress.jsonl": "fbf2a6ed8d00ed55c352e34692dcbba1ec9d56bf7e8eb3b4d44376b3d5d7687d",
+  "results/extension-run.json": "9e6d4669b6946304575faf7148ca0da28c0e8623f9e42e97efb0ec53d33fabc7",
+  "results/freeze.json": "2202153448fc76239d40253d8342b63bc2232a696176236976b2d2c34d7ce1d1",
+  "results/receipts/extension-sealed.json.gz": "5fb3c9c58bcc5753359d17ea49e852580dba2b46624174ffb410cc6e080a2b20",
+  "cache/datasets/cpf-npz/cora.npz": "068e22d90c3849b4057dfb05851741428992af058efcd4e7ebb4186f3d581de2"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "Cora LCC matches Table 5 (2485 nodes, 5069 edges, 1433 features, 7 classes)",
+   "ok": true,
+   "detail": "2485 nodes, 5069 edges, 1433 features"
+  },
+  {
+   "name": "rows are seeds 0 to 8 in order, each once",
+   "ok": true,
+   "detail": "[0, 1, 2, 3, 4, 5, 6, 7, 8]"
+  },
+  {
+   "name": "progress.jsonl rows equal summary.json rows",
+   "ok": true,
+   "detail": "9 progress rows, 9 summary rows"
+  },
+  {
+   "name": "splits recomputed from the npz: sizes 140/210/2135, halves 1067/1068, disjoint, counts match",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "every accuracy is an integer count over its denominator",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identities: halves sum to test count, accuracy gap at most disagreements",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "endpoint_d per split equals the PROTOCOL.md formula",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary endpoint matches results/extension-run.json at its 2 decimal rounding",
+   "ok": true,
+   "detail": "recomputed mean 6.8347, SD 2.0155, CI 5.2855 to 8.3840; reported 6.83, 2.02, [5.29, 8.38]"
+  },
+  {
+   "name": "outcome category and precision floor match",
+   "ok": true,
+   "detail": "supported, half width 1.5492"
+  },
+  {
+   "name": "secondary means match results/extension-run.json",
+   "ok": true,
+   "detail": "full_glnn_test 80.78, teacher_test 81.01, mlp_test 58.68, copy_teacher_error_targeted 75.13, copy_teacher_error_held 45.65, agree_targeted 91.68, agree_held 76.19"
+  },
+  {
+   "name": "full GLNN mean within the 4 point baseline tolerance of 80.54",
+   "ok": true,
+   "detail": "80.78"
+  },
+  {
+   "name": "sealed files still match results/freeze.json hashes",
+   "ok": true,
+   "detail": "7 of 7 match"
+  },
+  {
+   "name": "receipt stdout rows equal summary rows, exit code 0",
+   "ok": true,
+   "detail": "9 rows in receipt, returncode 0"
+  },
+  {
+   "name": "split membership hashes (train, val, targeted, held) recorded per seed",
+   "ok": true,
+   "detail": "seed 0 4859239b33474f3b; seed 1 ecbaad0a8ebc188f; seed 2 02eb9631a35dff75; seed 3 4a5d586cd7056346; seed 4 b8b45056f14a3e39; seed 5 985c797373980686; seed 6 eddead86dd0c839b; seed 7 ac6efd9cc5335c07; seed 8 1d21eddf6c1cbc66"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder rows (swap seeds 0 and 1)",
+   "rejected": true,
+   "caught_by": [
+    "rows are seeds 0 to 8 in order, each once"
+   ]
+  },
+  {
+   "name": "score change (+0.01 on one rate)",
+   "rejected": true,
+   "caught_by": [
+    "every accuracy is an integer count over its denominator",
+    "primary endpoint recomputable"
+   ]
+  },
+  {
+   "name": "score change with endpoint_d edited to match",
+   "rejected": true,
+   "caught_by": [
+    "every accuracy is an integer count over its denominator",
+    "primary endpoint recomputable"
+   ]
+  },
+  {
+   "name": "membership change (swap half sizes)",
+   "rejected": true,
+   "caught_by": [
+    "splits recomputed from the npz: sizes 140/210/2135, halves 1067/1068, disjoint, counts match",
+    "every accuracy is an integer count over its denominator",
+    "primary endpoint recomputable"
+   ]
+  },
+  {
+   "name": "membership change (seed 8 replaced by 9)",
+   "rejected": true,
+   "caught_by": [
+    "rows are seeds 0 to 8 in order, each once",
+    "splits recomputed from the npz: sizes 140/210/2135, halves 1067/1068, disjoint, counts match",
+    "primary endpoint recomputable"
+   ]
+  },
+  {
+   "name": "drop one split",
+   "rejected": true,
+   "caught_by": [
+    "rows are seeds 0 to 8 in order, each once",
+    "primary endpoint recomputable"
+   ]
+  },
+  {
+   "name": "label flip on one held-out node",
+   "rejected": true,
+   "caught_by": [
+    "endpoint_d per split equals the PROTOCOL.md formula",
+    "primary endpoint matches results/extension-run.json at its 2 decimal rounding"
+   ]
+  },
+  {
+   "name": "endpoint_d edited alone",
+   "rejected": true,
+   "caught_by": [
+    "endpoint_d per split equals the PROTOCOL.md formula"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 6.8347,
+  "sd_d": 2.0155,
+  "ci95": [
+   5.2855,
+   8.384
+  ],
+  "half_width": 1.5492,
+  "outcome": "supported",
+  "n_splits": 9,
+  "secondary": {
+   "full_glnn_test": 80.7754,
+   "teacher_test": 81.0096,
+   "mlp_test": 58.6781,
+   "copy_teacher_error_targeted": 75.1263,
+   "copy_teacher_error_held": 45.6518,
+   "agree_targeted": 91.6797,
+   "agree_held": 76.186
+  }
+ }
+}

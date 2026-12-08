@@ -1,0 +1,144 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Over 9 splits of Cora, withholding soft targets from half of the test nodes widened the student's gap to the teacher on that half to 7.33 points, against 0.50 points on the half that kept them.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-sealed/summary.json#/rows"
+   ],
+   "display_values": [
+    "9",
+    "7.33",
+    "0.50"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The difference of the two gaps, d, averaged 6.83 points (SD 2.02, 95% interval 5.29 to 8.38), and d was positive on 9 of 9 splits.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-run.json#/primary/mean_d",
+    "results/extension-run.json#/primary/sd_d",
+    "results/extension-run.json#/primary/ci95",
+    "results/extension-sealed/summary.json#/rows"
+   ],
+   "display_values": [
+    "6.83",
+    "2.02",
+    "95",
+    "5.29",
+    "8.38",
+    "9"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The preregistered outcome rule (mean d above 2 with the lower bound above 0) gives the result supported, with an interval half width of 1.55 points inside the 2.5 point floor.",
+   "label": "locally frozen",
+   "evidence": [
+    "results/extension-run.json#/primary/outcome",
+    "results/extension-run.json#/primary/half_width",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "2",
+    "0",
+    "1.55",
+    "2.5"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "The teacher scored 80.83% on the targeted half and 81.19% on the held-out half, so the halves are of similar difficulty.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-sealed/summary.json#/rows"
+   ],
+   "display_values": [
+    "80.83",
+    "81.19"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Full GLNN scored 80.78%, the SAGE teacher 81.01% and the MLP 58.68% over the same 9 splits, against 80.54%, 80.52% and 59.22% reported over 10 seeds.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-run.json#/secondary",
+    "SOURCES.md"
+   ],
+   "display_values": [
+    "80.78",
+    "81.01",
+    "58.68",
+    "9",
+    "80.54",
+    "80.52",
+    "59.22",
+    "10"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Without its own soft target a test node still reaches 73.86%, 15.18 points above the MLP.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-sealed/summary.json#/rows"
+   ],
+   "display_values": [
+    "73.86",
+    "15.18"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "On teacher-wrong test nodes the student copied the teacher's wrong label on 75.13% of targeted nodes and 45.65% of held-out nodes.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-run.json#/secondary/copy_teacher_error_targeted_mean",
+    "results/extension-run.json#/secondary/copy_teacher_error_held_mean"
+   ],
+   "display_values": [
+    "75.13",
+    "45.65"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "A separately written validator passed 14 of 14 checks, rejected 8 of 8 planted corruptions and recomputed the same mean d.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-sealed-validation.json#/checks",
+    "results/extension-sealed-validation.json#/corruption_tests"
+   ],
+   "display_values": [
+    "14",
+    "8"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "A clean rerun matched 147 of 147 compared fields bit for bit.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json"
+   ],
+   "display_values": [
+    "147"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "The 10 seed baseline row of Table 1, other datasets and the inductive setting are unrun.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "10",
+    "1"
+   ]
+  }
+ ]
+}

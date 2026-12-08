@@ -1,0 +1,5 @@
+# structural numbers only
+# publication year of the paper (ICLR 2022)
+2022
+# license version (CC BY 4.0)
+4.0

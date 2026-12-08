@@ -1,0 +1,60 @@
+{
+ "mode": "--dev",
+ "rows": [
+  {
+   "seed": 100,
+   "n_targeted": 1067,
+   "n_held": 1068,
+   "teacher_targeted": 0.8041236996650696,
+   "teacher_held": 0.8249063491821289,
+   "student_targeted": 0.8078725337982178,
+   "student_held": 0.7322097420692444,
+   "full_glnn_test": 0.8093676567077637,
+   "mlp_test": 0.5906323194503784,
+   "teacher_test": 0.8145198822021484,
+   "agree_targeted": 0.9147141575813293,
+   "agree_held": 0.7818351984024048,
+   "copy_teacher_error_targeted": 0.7368420958518982,
+   "copy_teacher_error_held": 0.5508021116256714,
+   "endpoint_d": 0.09644544124603271,
+   "seconds": 2.7
+  },
+  {
+   "seed": 101,
+   "n_targeted": 1067,
+   "n_held": 1068,
+   "teacher_targeted": 0.8050609230995178,
+   "teacher_held": 0.8061797618865967,
+   "student_targeted": 0.792877197265625,
+   "student_held": 0.7537453174591064,
+   "full_glnn_test": 0.7981264591217041,
+   "mlp_test": 0.5850117206573486,
+   "teacher_test": 0.8056206107139587,
+   "agree_targeted": 0.9062792658805847,
+   "agree_held": 0.7509363293647766,
+   "copy_teacher_error_targeted": 0.75,
+   "copy_teacher_error_held": 0.38164252042770386,
+   "endpoint_d": 0.04025071859359741,
+   "seconds": 2.5
+  },
+  {
+   "seed": 102,
+   "n_targeted": 1067,
+   "n_held": 1068,
+   "teacher_targeted": 0.8172445893287659,
+   "teacher_held": 0.7855805158615112,
+   "student_targeted": 0.8097469806671143,
+   "student_held": 0.7284644246101379,
+   "full_glnn_test": 0.8046838641166687,
+   "mlp_test": 0.5807962417602539,
+   "teacher_test": 0.801405131816864,
+   "agree_targeted": 0.916588544845581,
+   "agree_held": 0.7481273412704468,
+   "copy_teacher_error_targeted": 0.7384615540504456,
+   "copy_teacher_error_held": 0.4410480260848999,
+   "endpoint_d": 0.04961848258972168,
+   "seconds": 2.3
+  }
+ ],
+ "torch": "2.12.0"
+}

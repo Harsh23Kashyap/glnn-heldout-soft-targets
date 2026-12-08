@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["glnn-held-out-bench"],
+  "steps": [
+    {"name": "select split seed 4", "actions": [{"click": "[data-seed='4']"}], "expect": [{"text": ["#evidence", "Split seed 4"]}]},
+    {"name": "compare with seed 7", "actions": [{"select": ["#compare", "7"]}], "expect": [{"text": ["#compare-out", "against seed 7"]}]},
+    {"name": "open limits", "actions": [{"click": ".more details:nth-of-type(2) summary"}], "expect": [{"visible": ".more details:nth-of-type(2) li"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"before": [{"click": "[data-seed='2']"}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}
